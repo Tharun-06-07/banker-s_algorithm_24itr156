@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banker's Algorithm Simulator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-content">
+                <h1 class="logo">Banker's Algorithm</h1>
+                <ul class="nav-links">
+                    <li><a href="#safety" onclick="switchTab('safety')">Safety Algorithm</a></li>
+                    <li><a href="#request" onclick="switchTab('request')">Resource Request</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Safety Algorithm Tab -->
+            <section id="safety" class="tab-content active">
+                <h2>Safety Algorithm</h2>
+                <p class="description">Check if the current system state is in a safe state</p>
+                
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="safetyProcesses">Processes:</label>
+                        <div class="input-wrapper">
+                            <button onclick="decreaseProcess()" class="btn-icon">−</button>
+                            <input type="number" id="safetyProcesses" value="5" min="1" max="10" readonly>
+                            <button onclick="increaseProcess()" class="btn-icon">+</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="safetyResources">Resource Types:</label>
+                        <div class="input-wrapper">
+                            <button onclick="decreaseResources()" class="btn-icon">−</button>
+                            <input type="number" id="safetyResources" value="3" min="1" max="5" readonly>
+                            <button onclick="increaseResources()" class="btn-icon">+</button>
+                        </div>
+                    </div>
+                    <button onclick="setRandomData()" class="btn-secondary">Random</button>
+                    <button onclick="clearSafetyData()" class="btn-secondary">Clear</button>
+                </div>
+
+                <!-- Available Resources -->
+                <div class="section">
+                    <h3>Available Resources</h3>
+                    <div id="availableResources" class="resource-row"></div>
+                </div>
+
+                <!-- Allocation Matrix -->
+                <div class="section">
+                    <h3>Allocation Matrix</h3>
+                    <div id="allocationMatrix" class="matrix-container"></div>
+                </div>
+
+                <!-- Maximum Matrix -->
+                <div class="section">
+                    <h3>Maximum Matrix</h3>
+                    <div id="maximumMatrix" class="matrix-container"></div>
+                </div>
+
+                <!-- Run Button -->
+                <button onclick="runSafetyAlgorithm()" class="btn-primary">Run Safety Algorithm</button>
+
+                <!-- Results -->
+                <div id="safetyResults" class="results hidden">
+                    <h3>Results</h3>
+                    <div id="safetyStatus" class="status"></div>
+                    <div id="safetySequence" class="sequence"></div>
+                </div>
+            </section>
+
+            <!-- Resource Request Tab -->
+            <section id="request" class="tab-content">
+                <h2>Resource Request Algorithm</h2>
+                <p class="description">Request additional resources for a specific process</p>
+                
+                <div class="controls">
+                    <div class="input-group">
+                        <label for="requestProcesses">Processes:</label>
+                        <div class="input-wrapper">
+                            <button onclick="decreaseProcessRequest()" class="btn-icon">−</button>
+                            <input type="number" id="requestProcesses" value="5" min="1" max="10" readonly>
+                            <button onclick="increaseProcessRequest()" class="btn-icon">+</button>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="requestResourceCount">Resource Types:</label>
+                        <div class="input-wrapper">
+                            <button onclick="decreaseResourcesRequest()" class="btn-icon">−</button>
+                            <input type="number" id="requestResourceCount" value="3" min="1" max="5" readonly>
+                            <button onclick="increaseResourcesRequest()" class="btn-icon">+</button>
+                        </div>
+                    </div>
+                    <button onclick="setRandomDataRequest()" class="btn-secondary">Random</button>
+                    <button onclick="clearRequestData()" class="btn-secondary">Clear</button>
+                </div>
+
+                <!-- Available Resources -->
+                <div class="section">
+                    <h3>Available Resources</h3>
+                    <div id="requestAvailableResources" class="resource-row"></div>
+                </div>
+
+                <!-- Allocation Matrix -->
+                <div class="section">
+                    <h3>Allocation Matrix</h3>
+                    <div id="requestAllocationMatrix" class="matrix-container"></div>
+                </div>
+
+                <!-- Maximum Matrix -->
+                <div class="section">
+                    <h3>Maximum Matrix</h3>
+                    <div id="requestMaximumMatrix" class="matrix-container"></div>
+                </div>
+
+                <!-- Request Input -->
+                <div class="section">
+                    <h3>Process Request</h3>
+                    <div class="request-input">
+                        <div class="input-group">
+                            <label for="requestProcessId">Process ID:</label>
+                            <select id="requestProcessId">
+                                <option value="0">P0</option>
+                                <option value="1">P1</option>
+                                <option value="2">P2</option>
+                                <option value="3">P3</option>
+                                <option value="4">P4</option>
+                            </select>
+                        </div>
+                        <div id="requestResourceInputs" class="resource-inputs"></div>
+                    </div>
+                </div>
+
+                <!-- Run Button -->
+                <button onclick="runResourceRequest()" class="btn-primary">Process Request</button>
+
+                <!-- Results -->
+                <div id="requestResults" class="results hidden">
+                    <h3>Results</h3>
+                    <div id="requestStatus" class="status"></div>
+                    <div id="requestSequence" class="sequence"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Banker's Algorithm Simulator © 2024 | Minimalistic & Efficient</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
